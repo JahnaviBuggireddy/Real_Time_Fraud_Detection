@@ -1,5 +1,3 @@
-
-
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -19,7 +17,6 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 MODEL_PATH = BASE_DIR / "models" / "best_fraud_model.pkl"
 THRESHOLD_PATH = BASE_DIR / "models" / "best_threshold.txt"
-DATA_PATH = BASE_DIR / "dataset" / "creditcard.csv"
 
 # Load trained model
 @st.cache_resource
@@ -30,13 +27,6 @@ model = load_model()
 
 # Load threshold
 threshold = float(THRESHOLD_PATH.read_text().strip())
-
-# Load dataset
-@st.cache_data
-def load_data():
-    return pd.read_csv(DATA_PATH)
-
-df = load_data()
 
 # Prediction history
 if "history" not in st.session_state:
@@ -54,16 +44,6 @@ st.divider()
 
 # DASHBOARD OVERVIEW
 st.header("📊 Dashboard Overview")
-
-total_transactions = len(df)
-
-fraud_transactions = int((df["Class"] == 1).sum())
-
-legitimate_transactions = int((df["Class"] == 0).sum())
-
-fraud_percentage = (
-    fraud_transactions / total_transactions
-) * 100
 
 col1, col2, col3, col4 = st.columns(4)
 
