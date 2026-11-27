@@ -32,6 +32,24 @@ threshold = float(THRESHOLD_PATH.read_text().strip())
 if "history" not in st.session_state:
     st.session_state.history = []
 
+# Dashboard statistics (based on current session predictions)
+total_transactions = len(st.session_state.history)
+
+fraud_transactions = sum(
+    item["Prediction"] == "Fraudulent"
+    for item in st.session_state.history
+)
+
+legitimate_transactions = sum(
+    item["Prediction"] == "Legitimate"
+    for item in st.session_state.history
+)
+
+fraud_percentage = (
+    (fraud_transactions / total_transactions) * 100
+    if total_transactions > 0
+    else 0
+)
 # Application title
 st.title("💳 Real-Time Credit Card Fraud Detection")
 
