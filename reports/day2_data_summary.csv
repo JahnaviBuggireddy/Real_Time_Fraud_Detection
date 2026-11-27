@@ -1,0 +1,7 @@
+Metric,Value
+Total Transactions,284807.0
+Genuine Transactions,284315.0
+Fraud Transactions,492.0
+Fraud Percentage,0.1727485630620034
+Missing Values,0.0
+Duplicate Records,1081.0
